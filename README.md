@@ -3,64 +3,102 @@
 
 ### Intelligent Document Search & Retrieval-Augmented Generation Platform
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)
+![Neon](https://img.shields.io/badge/Neon-Cloud_Database-00E599)
 ![FAISS](https://img.shields.io/badge/FAISS-Vector_Search-orange)
-![SQLite](https://img.shields.io/badge/SQLite-Database-003B57)
 ![ONNX](https://img.shields.io/badge/ONNX-Runtime-005CED)
 ![FastEmbed](https://img.shields.io/badge/FastEmbed-Embeddings-orange)
-![Docker](https://img.shields.io/badge/Docker-Configured-2496ED)
-![Tests](https://img.shields.io/badge/Test_Cases-51-blue)
+![Vercel](https://img.shields.io/badge/Vercel-Deployment-black?logo=vercel)
+![Docker](https://img.shields.io/badge/Docker-Configured-2496ED?logo=docker)
+![Tests](https://img.shields.io/badge/Tests-51%20Passed-brightgreen)
 ![Optimization](https://img.shields.io/badge/Local_Memory_Reduction-62.15%25-brightgreen)
+
+---
+
+## Live Demo
+
+**[Launch KnowledgeHub AI](https://knowledgehub-ai-ten.vercel.app/)**
+
+**[GitHub Repository](https://github.com/WHITEDEVILdn/KnowledgeHub-AI)**
+
+| Service | Platform |
+|---|---|
+| Application Hosting | Vercel |
+| Cloud Database | Neon PostgreSQL |
+| AI Engine | Google Gemini |
+| Embedding Runtime | ONNX Runtime |
+| Vector Search | FAISS |
+
+The application is designed to allow users to register,
+upload PDF documents, perform semantic searches and
+generate AI-powered answers with verifiable citations.
+
+Initial requests may take longer due to serverless cold
+starts and embedding model initialization.
+
+Production deployment and runtime validation are tracked
+in the Deployment Status section.
+
+---
 
 ## Overview
 
 KnowledgeHub AI is a full-stack Retrieval-Augmented
-Generation (RAG) platform that enables users to transform
-PDF documents into searchable knowledge bases and interact
-with them using natural language.
+Generation (RAG) platform that transforms PDF documents
+into searchable knowledge bases.
 
-The application combines semantic vector search with
-Google Gemini to generate context-aware answers supported
-by document-level and page-level source citations.
+Users can interact with uploaded documents using natural
+language, retrieve semantically relevant passages and
+generate context-grounded AI responses with document-level
+and page-level citations.
 
 The RAG pipeline is implemented directly using Python,
 FastEmbed, ONNX Runtime, NumPy and FAISS, without relying
 on LangChain or LlamaIndex.
 
-The embedding engine has been optimized for
-resource-constrained environments, achieving a 62.15%
-reduction in measured local embedding-process memory
-compared with the original PyTorch implementation.
+The original PyTorch embedding engine was migrated to
+ONNX Runtime, achieving a 62.15% reduction in measured
+local embedding-process memory.
 
-## Project Highlights
+The application supports persistent cloud storage through
+Neon PostgreSQL and lightweight local development
+through SQLite.
+
+## Engineering Highlights
 
 - Custom end-to-end RAG pipeline
-- Memory-efficient ONNX embedding inference
+- No LangChain or LlamaIndex dependency
 - 384-dimensional semantic embeddings
 - FAISS-based vector similarity search
 - Context-grounded Gemini AI responses
 - Document-level and page-level citations
+- PostgreSQL cloud database integration
 - JWT authentication and user-specific data isolation
-- 51 automated test cases
+- 51 passing automated tests in local regression testing
+- 62.15% measured local embedding-memory reduction
 - Automatic API retries with exponential backoff
-- Responsive interactive frontend
-- Docker-ready application configuration
+- Responsive and interactive frontend
+- Vercel serverless deployment configuration
+- Docker-based deployment configuration
 
 ## Problem Statement
 
 Finding relevant information inside lengthy documents
-can be time-consuming. Traditional keyword-based search
-may fail to understand the semantic meaning of a query.
+can be time-consuming.
 
-General-purpose AI chatbots may also generate answers
-without access to the user's specific documents.
+Traditional keyword-based search may fail to understand
+the semantic meaning of natural language questions.
+
+General-purpose AI chatbots may also generate responses
+without access to a user's specific documents.
 
 KnowledgeHub AI addresses these problems by combining
 semantic retrieval with grounded AI answer generation,
-allowing users to discover and verify relevant information
-from their own documents.
+allowing users to discover, understand and verify
+information from their own documents.
 
 ## Key Features
 
@@ -75,6 +113,7 @@ from their own documents.
 - SHA-256 duplicate document detection
 - Document deletion and library management
 - Document, page and chunk statistics
+- PDF size and page-count validation
 
 ### Semantic Vector Search
 
@@ -85,7 +124,7 @@ from their own documents.
 - FAISS similarity search
 - Top-4 relevant passage retrieval
 - Document-specific and multi-document search
-- Similarity scores
+- Similarity score visualization
 - Search execution time
 
 ### AI-Powered Question Answering
@@ -96,10 +135,10 @@ from their own documents.
 - Individual and grouped source citations
 - Expandable source passages
 - Document and page references
-- Handling of questions unsupported by source material
+- Handling of unsupported questions
 - Markdown-formatted responses
 
-### Authentication and Data Isolation
+### Authentication and Security
 
 - User registration and login
 - JWT-based authentication
@@ -107,18 +146,30 @@ from their own documents.
 - User-specific document storage
 - Protected API endpoints
 - Document ownership validation
-- Request rate limiting
+- Basic request rate limiting
+- Environment-based secret management
+
+### Persistent Cloud Database
+
+- Neon PostgreSQL integration
+- SQLAlchemy ORM
+- Psycopg 3 database driver
+- Connection pooling through Neon
+- Persistent user accounts
+- Persistent document metadata
+- Persistent chunk and vector storage
+- SQLite support for local development
 
 ### API Reliability
 
-- Automatic retries for temporary API failures
+- Automatic retries for temporary Gemini failures
 - Exponential backoff
 - Randomized retry jitter
 - Configured request timeouts
 - Retry logging
 - Graceful API error handling
 
-### User Interface
+### Interactive User Interface
 
 - Responsive desktop and mobile layout
 - Dark and light themes
@@ -132,31 +183,40 @@ from their own documents.
 - Upload progress indicators
 - User feedback notifications
 
+---
+
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[User Interface] --> B[FastAPI REST API]
-    B --> C[JWT Authentication]
+    U[User / Browser] --> V[Vercel Hosting]
 
-    C --> D[PDF Upload]
-    C --> E[User Question]
+    subgraph APP[KnowledgeHub AI]
+        V --> F[HTML CSS JavaScript]
+        F --> A[FastAPI REST API]
+        A --> AUTH[JWT Authentication]
 
-    D --> F[PyMuPDF Extraction]
-    F --> G[Text Cleaning]
-    G --> H[Overlapping Chunking]
-    H --> I[FastEmbed / ONNX Runtime]
-    I --> J[(SQLite Database)]
+        AUTH --> UP[PDF Upload]
+        AUTH --> Q[User Question]
 
-    E --> K[Query Embedding]
-    J --> L[FAISS Vector Search]
-    K --> L
+        UP --> PDF[PyMuPDF Extraction]
+        PDF --> CLEAN[Text Cleaning]
+        CLEAN --> CHUNK[Overlapping Chunking]
+        CHUNK --> EMB[FastEmbed ONNX Runtime]
 
-    L --> M[Top 4 Relevant Passages]
-    M --> N[Google Gemini]
-    N --> O[Citation Filtering]
-    O --> P[Grounded AI Answer]
-    P --> A
+        Q --> QE[Query Embedding]
+        QE --> SEARCH[FAISS Similarity Search]
+
+        SEARCH --> TOP[Top 4 Relevant Passages]
+        TOP --> GEMINI[Google Gemini]
+        GEMINI --> CITE[Citation Filtering]
+        CITE --> ANSWER[Grounded AI Answer]
+        ANSWER --> F
+    end
+
+    EMB --> DB[(Neon PostgreSQL)]
+    DB --> SEARCH
+    AUTH --> DB
 ```
 
 ## RAG Pipeline
@@ -170,7 +230,8 @@ flowchart TD
 5. Split text into overlapping chunks.
 6. Generate semantic embeddings using FastEmbed.
 7. Normalize embeddings into float32 vectors.
-8. Store document metadata, chunks and vectors in SQLite.
+8. Store document metadata, chunks and vectors
+   in the database.
 
 ### Stage 2: Semantic Retrieval
 
@@ -190,6 +251,53 @@ flowchart TD
 5. Filter citations against retrieved sources.
 6. Return the answer and referenced passages.
 
+### RAG Data Flow
+
+```mermaid
+flowchart LR
+    A[PDF] --> B[Text Extraction]
+    B --> C[Chunks]
+    C --> D[Embeddings]
+    D --> E[(Database)]
+
+    F[Question] --> G[Query Vector]
+    G --> H[FAISS Search]
+    E --> H
+
+    H --> I[Relevant Context]
+    I --> J[Gemini]
+    J --> K[Answer with Citations]
+```
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| Local Python Runtime | Python 3.11 |
+| Cloud Python Configuration | Python 3.12 |
+| Web Server | Uvicorn |
+| Cloud Database | Neon PostgreSQL |
+| Local Database | SQLite |
+| ORM | SQLAlchemy |
+| PostgreSQL Driver | Psycopg 3 |
+| Authentication | JWT |
+| Password Hashing | scrypt |
+| PDF Processing | PyMuPDF |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Embedding Library | FastEmbed |
+| Inference Runtime | ONNX Runtime |
+| Vector Search | FAISS CPU |
+| Numerical Computing | NumPy |
+| AI Integration | Google Gemini |
+| Testing | Pytest, HTTPX |
+| Cloud Hosting | Vercel |
+| Containerization | Docker |
+| Version Control | Git, GitHub |
+
 ## Embedding Configuration
 
 | Parameter | Configuration |
@@ -206,52 +314,36 @@ flowchart TD
 | Target chunk overlap | 150 characters |
 | Retrieval strategy | FAISS inner product |
 | Maximum retrieved passages | 4 |
+| Model caching | Writable temporary directory |
 
 Normalized vector representations allow inner-product
 similarity search to operate as cosine similarity.
 
-## Technology Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Python 3.11, FastAPI |
-| Web Server | Uvicorn |
-| Database | SQLite |
-| ORM | SQLAlchemy |
-| Authentication | JWT, scrypt |
-| PDF Processing | PyMuPDF |
-| Embedding Model | all-MiniLM-L6-v2 |
-| Embedding Library | FastEmbed |
-| Inference Runtime | ONNX Runtime |
-| Vector Search | FAISS CPU |
-| Numerical Computing | NumPy |
-| AI Integration | Google Gemini |
-| Testing | Pytest, HTTPX |
-| Containerization | Docker |
-| Version Control | Git, GitHub |
+---
 
 ## Performance Optimization
 
 The original embedding engine used PyTorch and Sentence
-Transformers. It was migrated to FastEmbed and ONNX Runtime
-to reduce memory consumption and improve suitability
-for resource-constrained deployment environments.
+Transformers.
+
+It was migrated to FastEmbed and ONNX Runtime to reduce
+memory consumption and improve suitability for
+resource-constrained deployment environments.
 
 ### Local Memory Benchmark
 
 | Metric | Original PyTorch | Optimized ONNX |
 |---|---:|---:|
-| Process memory | 514.59 MB | 194.75 MB |
+| Process memory | 514.59 MiB | 194.75 MiB |
 | Embedding dimensions | 384 | 384 |
-| Memory saved | - | 319.84 MB |
+| Memory saved | - | 319.84 MiB |
 | Memory reduction | - | 62.15% |
 
 ### Memory Comparison
 
 ```text
-PyTorch       514.59 MB  ██████████████████████████
-ONNX Runtime  194.75 MB  ██████████
+PyTorch       514.59 MiB  ██████████████████████████
+ONNX Runtime  194.75 MiB  ██████████
 ```
 
 ### Optimization Techniques
@@ -264,24 +356,27 @@ ONNX Runtime  194.75 MB  ██████████
 - Float32 normalized vector representations
 - Removal of heavyweight PyTorch deployment dependencies
 - Lightweight Python Docker base image
+- Writable model cache configuration for serverless hosting
 
 ### Benchmark Conditions
 
-The memory measurements were collected using standalone
-Python processes on Windows with the same single-sentence
-embedding input.
+Memory measurements were collected using standalone
+Python processes on Windows with a single-sentence
+embedding workload.
 
 The measurements represent process resident memory after
-embedding generation, not peak memory, complete application
-memory or production cloud memory consumption.
+embedding generation, not peak memory, complete
+application memory or production cloud memory usage.
 
-Actual deployment performance depends on hardware,
-operating system, document size and concurrent requests.
+Actual performance depends on hardware, operating
+system, document size and concurrent requests.
+
+---
 
 ## Semantic Retrieval Validation
 
-The optimized embedding engine was tested using a natural
-language query and three candidate passages.
+The optimized embedding engine was tested using a
+natural language query and three candidate passages.
 
 Query:
 
@@ -301,21 +396,46 @@ not a comprehensive retrieval-quality benchmark.
 
 ## End-to-End RAG Validation
 
-The optimized application was tested using a technical
-research paper containing device performance metrics.
+The application was tested using a technical research
+paper containing device performance metrics.
 
 | Parameter | Expected | Generated Answer |
 |---|---|---|
 | Recognition accuracy | 100% in controlled testing | 100% |
-| Bluetooth range | 10 metres | 10 metres |
+| Bluetooth range | 10 metres line-of-sight | 10 metres |
 | Battery life | 4.2 hours | 4.2 hours |
 | Response latency | 850 ms | 850 ms |
 
 The application successfully retrieved relevant passages
 and generated answers supported by the uploaded document.
 
-This validates the tested document workflow but does not
-establish universal answer accuracy.
+The same document workflow was tested after migration
+to Neon PostgreSQL.
+
+This validates the tested document workflow but does
+not establish universal answer accuracy.
+
+## PostgreSQL Integration Validation
+
+| Validation | Result |
+|---|---|
+| PostgreSQL connection | Passed |
+| Database table initialization | Passed |
+| User registration | Passed |
+| PDF upload | Passed |
+| Vector storage | Passed |
+| Semantic retrieval | Passed |
+| Gemini answer generation | Passed |
+| Source citation retrieval | Passed |
+| Persistence after server restart | Passed |
+
+A semantic search performed using the remote PostgreSQL
+database returned four relevant passages in 532 ms.
+
+This is a single observed local-to-cloud retrieval
+measurement, not a production latency benchmark.
+
+---
 
 ## Project Structure
 
@@ -349,10 +469,15 @@ KnowledgeHub-AI/
 ├── .dockerignore
 ├── .env.example
 ├── .gitignore
+├── .python-version
+├── .vercelignore
 ├── Dockerfile
 ├── requirements.txt
+├── vercel.json
 └── README.md
 ```
+
+---
 
 ## Local Installation
 
@@ -362,15 +487,16 @@ KnowledgeHub-AI/
 - Git
 - Google Gemini API key
 - Internet connection for initial model download
+- Neon account for optional PostgreSQL integration
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/WHITEDEVILdn/KnowledgeHub-AI.git
 cd KnowledgeHub-AI
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 Windows Command Prompt:
 
@@ -386,7 +512,7 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
@@ -398,7 +524,7 @@ Verify dependency compatibility:
 python -m pip check
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
 Windows:
 
@@ -433,9 +559,31 @@ https://aistudio.google.com/
 
 Use a Gemini model available to your API account.
 
-Never commit the actual `.env` file or API credentials.
+Never commit actual environment files or credentials.
 
-### 5. Start the application
+### 5. Configure PostgreSQL (Optional)
+
+Create a PostgreSQL database using Neon:
+
+https://console.neon.tech/
+
+Copy the database connection string and use the
+SQLAlchemy Psycopg driver prefix.
+
+```env
+DATABASE_URL=postgresql+psycopg://USERNAME:PASSWORD@HOST/DATABASE?sslmode=require&channel_binding=require
+```
+
+Replace the placeholders with actual database
+connection details.
+
+The application automatically creates its required
+database tables using SQLAlchemy.
+
+Existing SQLite data is not automatically migrated
+to PostgreSQL.
+
+### 6. Start the Application
 
 ```bash
 python -m uvicorn app.main:app --reload
@@ -456,17 +604,43 @@ http://127.0.0.1:8000/health
 The embedding model is downloaded automatically when
 first required.
 
+---
+
 ## How to Use
 
-1. Register a new account or log in.
-2. Upload a text-based PDF document.
-3. Wait for document processing to complete.
-4. Select a specific document or all documents.
-5. Enter a natural language question.
-6. Choose Search Passages for semantic retrieval.
-7. Choose Ask AI for a generated answer.
-8. Expand the source citations to verify the response.
-9. Copy the answer or start a new conversation.
+1. Open the application.
+2. Register a new account or log in.
+3. Upload a text-based PDF document.
+4. Wait for document processing to complete.
+5. Select a specific document or all documents.
+6. Enter a natural language question.
+7. Choose Search Passages for semantic retrieval.
+8. Choose Ask AI for a generated answer.
+9. Expand source citations to verify the response.
+10. Copy the answer or start a new conversation.
+
+### Example Questions
+
+- Summarize this document.
+- What are the key findings?
+- Explain the methodology used.
+- What are the main conclusions?
+- What are the limitations of this research?
+- List the important performance metrics.
+- Explain the proposed system architecture.
+
+### Supported Documents
+
+| Property | Limit |
+|---|---|
+| File type | PDF |
+| Maximum file size | 4 MB |
+| Maximum pages | 300 |
+| Text-based PDFs | Supported |
+| Scanned image-only PDFs | Not supported |
+| Password-protected PDFs | Not supported |
+
+---
 
 ## API Endpoints
 
@@ -484,9 +658,42 @@ first required.
 
 Protected endpoints require a valid JWT bearer token.
 
+### Example Search Request
+
+```json
+{
+  "question": "What are the main findings?",
+  "document_id": null
+}
+```
+
+A null document ID searches across all documents
+belonging to the authenticated user.
+
+### Example AI Request
+
+```json
+{
+  "question": "Summarize the uploaded document",
+  "document_id": 1
+}
+```
+
+### Authentication Header
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+Interactive API documentation is available at `/docs`.
+
+---
+
 ## Database Design
 
-The application uses SQLite with SQLAlchemy ORM.
+KnowledgeHub AI uses SQLAlchemy ORM with Neon PostgreSQL
+for persistent cloud storage and SQLite for local
+development.
 
 ### Users
 
@@ -516,7 +723,7 @@ Stores searchable document passages:
 - Extracted text
 - Binary vector embedding
 
-### Entity Relationships
+### Entity Relationship Diagram
 
 ```mermaid
 erDiagram
@@ -546,11 +753,26 @@ erDiagram
     }
 ```
 
+### Database Storage Strategy
+
+The application stores document metadata, extracted
+text chunks and normalized vector embeddings.
+
+FAISS performs similarity search over the retrieved
+vectors belonging to the authenticated user.
+
+PostgreSQL provides persistent storage independently
+of the serverless application lifecycle.
+
+---
+
 ## Automated Testing
 
 The project includes 51 automated test cases covering
 core RAG components, API functionality and Gemini
 service reliability.
+
+### Test Results
 
 | Test Category | Test Cases |
 |---|---:|
@@ -558,6 +780,23 @@ service reliability.
 | API integration tests | 25 |
 | Gemini reliability tests | 6 |
 | Total | 51 |
+| Passed | 51 |
+| Failed | 0 |
+
+### Regression Test History
+
+| Test Run | Result | Duration |
+|---|---|---:|
+| After ONNX optimization | 51 passed | 4.88 seconds |
+| After PostgreSQL and Vercel changes | 51 passed | 7.69 seconds |
+| Final repeated local regression | 51 passed | 8.24 seconds |
+
+### Latest Test Output
+
+```text
+................................................... [100%]
+51 passed in 8.24s
+```
 
 ### RAG Unit Testing
 
@@ -609,16 +848,132 @@ python -m pytest tests/test_api.py -v
 python -m pytest tests/test_gemini.py -v
 ```
 
-External AI responses and selected embedding and retrieval
-operations are mocked in automated tests.
+External AI responses and selected embedding and
+retrieval operations are mocked in automated tests.
 
-Real embedding inference and live Gemini functionality
-are tested separately through manual validation.
+API integration tests use an isolated SQLite database.
+
+Real embedding inference, PostgreSQL connectivity
+and live Gemini functionality were validated separately.
+
+A 100% test pass rate does not imply 100% code coverage
+or universal AI answer accuracy.
+
+---
+
+## Cloud Deployment
+
+### Deployment Architecture
+
+```mermaid
+flowchart TD
+    A[User Browser] --> B[Vercel]
+
+    subgraph VERCEL[Serverless Application]
+        B --> C[Frontend]
+        C --> D[FastAPI Backend]
+        D --> E[ONNX Embedding Engine]
+        E --> F[FAISS Retrieval]
+    end
+
+    D <--> G[(Neon PostgreSQL)]
+    F --> H[Google Gemini API]
+    H --> D
+    D --> C
+
+    I[GitHub Repository] --> B
+```
+
+### Vercel Configuration
+
+The application includes:
+
+- FastAPI framework configuration
+- Python runtime version configuration
+- Frontend asset inclusion
+- Deployment file exclusions
+- Singapore function region configuration
+- Extended function execution duration configuration
+- Writable temporary model cache
+- Environment-based credentials
+- GitHub deployment integration
+
+### Deployment Files
+
+| File | Purpose |
+|---|---|
+| vercel.json | Vercel deployment configuration |
+| .python-version | Cloud Python runtime selection |
+| .vercelignore | Deployment upload exclusions |
+| requirements.txt | Python dependencies |
+| .env.example | Environment configuration template |
+
+### Required Environment Variables
+
+| Variable | Purpose |
+|---|---|
+| JWT_SECRET | JWT signing secret |
+| GEMINI_API_KEY | Google Gemini authentication |
+| GEMINI_MODEL | Gemini model selection |
+| DATABASE_URL | PostgreSQL connection string |
+
+Configure these variables securely through the
+Vercel project dashboard.
+
+Actual credentials must never be committed to GitHub.
+
+### Deploy Using Vercel CLI
+
+Install Vercel CLI if required:
+
+```bash
+npm install -g vercel
+```
+
+Authenticate:
+
+```bash
+vercel login
+```
+
+Link the project:
+
+```bash
+vercel link
+```
+
+Configure the required production environment
+variables before deployment.
+
+Deploy to production:
+
+```bash
+vercel --prod
+```
+
+Alternatively, connect the GitHub repository to Vercel
+for automatic deployments when changes are pushed.
+
+### Production URL
+
+https://knowledgehub-ai-ten.vercel.app/
+
+### Serverless Considerations
+
+- Initial model loading may increase cold-start latency.
+- Temporary model caches may be recreated.
+- PostgreSQL is used for persistent cloud data.
+- PDF uploads are limited to 4 MB.
+- Hosting resource limits depend on the selected plan.
+- AI generation depends on Gemini availability and quota.
+- In-memory rate limiting is not shared across instances.
+
+---
 
 ## Docker Configuration
 
-The application includes a Dockerfile configured for
-lightweight CPU-based deployment using Python 3.11
+The application also includes a Dockerfile configured
+for lightweight CPU-based deployment using Python 3.11
 and ONNX Runtime.
 
 ### Container Features
@@ -648,28 +1003,48 @@ Open:
 
 http://localhost:8000/
 
-Docker build compatibility and actual hosting resource
-requirements must be verified before production deployment.
+Docker is an alternative deployment option and is not
+required for the Vercel deployment.
 
-Persistent storage is required to retain SQLite data
+Docker build compatibility must be verified separately.
+
+Persistent storage is required when using SQLite
 across container replacements.
+
+---
 
 ## Security Considerations
 
-- Credentials are managed through environment variables.
-- Passwords are hashed using salted scrypt.
-- Protected endpoints require JWT authentication.
-- Document queries are scoped to authenticated users.
-- Document ownership is validated before deletion.
-- Duplicate uploads are detected using SHA-256.
-- PDF uploads are validated.
-- Uploaded documents are limited to 4 MB and 300 pages.
-- Request rate limiting is implemented.
-- Retrieved document content is treated as untrusted data.
-- Private files are excluded from Git and Docker contexts.
+KnowledgeHub AI implements several application-level
+security controls:
+
+- Credentials managed through environment variables
+- Salted scrypt password hashing
+- JWT authentication for protected endpoints
+- User-specific document queries
+- Document ownership validation
+- SHA-256 duplicate upload detection
+- PDF file validation
+- Maximum upload size of 4 MB
+- Maximum document length of 300 pages
+- Basic request rate limiting
+- Untrusted document context handling
+- Private file exclusions from Git and deployment contexts
+
+The public application uses its own authentication
+system rather than requiring visitors to authenticate
+with Vercel.
+
+Users must register or log in before accessing their
+document library and protected RAG functionality.
 
 These controls provide basic application security but
 do not constitute a formal security audit.
+
+Users should avoid uploading confidential or sensitive
+documents to a public demonstration application.
+
+---
 
 ## Engineering Decisions
 
@@ -680,62 +1055,112 @@ greater visibility into text processing, embeddings,
 vector similarity search, prompt construction and
 citation handling.
 
+This approach demonstrates the underlying engineering
+concepts rather than relying entirely on framework
+abstractions.
+
 ### Why ONNX Runtime?
 
 ONNX Runtime provides a lightweight inference approach
-for CPU-based semantic embeddings. The migration reduced
-measured local embedding-process memory by 62.15%.
+for CPU-based semantic embeddings.
+
+The migration reduced measured local embedding-process
+memory by 62.15%.
 
 ### Why FAISS?
 
 FAISS provides efficient vector similarity search and
 supports retrieval using normalized embedding vectors.
 
+It allows the application to retrieve semantically
+relevant passages rather than relying only on exact
+keyword matching.
+
+### Why PostgreSQL?
+
+PostgreSQL provides persistent relational storage
+independently of the serverless application lifecycle.
+
+Neon allows the application to store user accounts,
+document metadata, text chunks and vector embeddings
+in a remotely hosted database.
+
 ### Why SQLite?
 
-SQLite simplifies local development and deployment
-for a small-scale application without requiring a
-separate database server.
+SQLite simplifies local development without requiring
+a separate database server.
+
+SQLAlchemy allows the application to support both
+SQLite and PostgreSQL through environment configuration.
 
 ### Why Google Gemini?
 
 Gemini provides language generation capabilities for
 answering questions using retrieved document context.
 
+The application supplies relevant passages and requests
+source-grounded responses.
+
+### Why FastAPI?
+
+FastAPI provides a Python backend with input validation,
+dependency injection, REST API development and automatic
+interactive API documentation.
+
+### Why Vercel?
+
+Vercel provides serverless application hosting and
+GitHub-based deployment integration.
+
+Using a separate persistent PostgreSQL database avoids
+relying on the temporary serverless filesystem for
+application data.
+
+---
+
 ## Current Limitations
 
 - Supports text-based PDFs; OCR is not implemented.
 - PDF preview is not implemented.
+- Maximum PDF upload size is 4 MB.
 - FAISS index is rebuilt during retrieval.
 - Optimized for relatively small document libraries.
 - Conversation history is not permanently stored.
 - Questions are processed independently.
 - Rate limiting is maintained in process memory.
+- Rate limits are not distributed across instances.
 - Citation filtering validates reference numbers,
   not factual entailment.
 - Text cleaning may alter some genuinely hyphenated
   words across line breaks.
 - AI availability depends on Gemini service and quota.
-- SQLite persistence depends on the hosting environment.
+- Serverless cold starts may increase response latency.
+- Model caches may be recreated between instances.
 - Embeddings must be regenerated when changing to an
   incompatible embedding model or representation.
-- Production concurrency and cloud memory usage have
-  not been benchmarked.
+- Production concurrency and cloud memory consumption
+  have not been benchmarked.
+- The application has not undergone a formal security audit.
 
 ## Future Enhancements
 
 - OCR support for scanned documents
 - PDF preview with highlighted source passages
 - Persistent vector indexing
+- PostgreSQL pgvector integration
 - Hybrid keyword and semantic search
 - Retrieval reranking
-- Conversation history
-- PostgreSQL integration
+- Persistent conversation history
+- Multi-turn contextual conversations
 - Streaming AI responses
 - Advanced RAG evaluation
 - Distributed rate limiting
+- Email verification
 - Document sharing
+- Administrative analytics
 - Continuous integration and deployment
+
+---
 
 ## Deployment Status
 
@@ -743,30 +1168,54 @@ answering questions using retrieved document context.
 |---|---|
 | Backend application | Functional locally |
 | Frontend application | Functional locally |
-| Custom RAG pipeline | Tested locally |
+| Custom RAG pipeline | Tested |
 | ONNX embedding engine | Integrated and tested |
 | Memory optimization | Locally benchmarked |
 | Gemini integration | Manually verified |
-| Automated test suite | Implemented |
+| Automated test suite | 51/51 passed locally |
+| Neon PostgreSQL | Connected and tested |
+| Database persistence | Verified after restart |
 | Docker configuration | Prepared |
 | GitHub repository | Published |
-| Live cloud deployment | Pending |
+| Vercel project | Configured |
+| Production domain | Assigned |
+| Full production smoke testing | Pending final verification |
+
+---
+
+## Project Achievements
+
+| Engineering Metric | Result |
+|---|---|
+| Local embedding memory reduction | 62.15% |
+| Local process memory saved | 319.84 MiB |
+| Automated tests passed | 51/51 |
+| Local test pass rate | 100% |
+| Application API endpoints | 9 |
+| Embedding dimensions | 384 |
+| Retrieved passages per query | Up to 4 |
+| Supported databases | PostgreSQL and SQLite |
+| Deployment configurations | Vercel and Docker |
+| RAG framework dependency | None |
+
+---
 
 ## Author
 
-**Vaibhav Sharma**
+### Vaibhav Sharma
 
 Software Engineering | Full-Stack Development |
 Artificial Intelligence | Retrieval-Augmented Generation
 
-GitHub:
-https://github.com/WHITEDEVILdn
+- GitHub: https://github.com/WHITEDEVILdn
+- Project: https://github.com/WHITEDEVILdn/KnowledgeHub-AI
+- Live Demo: https://knowledgehub-ai-ten.vercel.app/
 
-Project Repository:
-https://github.com/WHITEDEVILdn/KnowledgeHub-AI
+---
 
 ## Acknowledgements
 
+- Python
 - FastAPI
 - FastEmbed
 - ONNX Runtime
@@ -775,12 +1224,18 @@ https://github.com/WHITEDEVILdn/KnowledgeHub-AI
 - PyMuPDF
 - NumPy
 - SQLAlchemy
+- Psycopg
+- PostgreSQL
+- Neon
 - Hugging Face
-- Sentence Transformers
+- Vercel
+- Docker
+- Pytest
 
 ---
 
 KnowledgeHub AI demonstrates the practical integration
 of software engineering, information retrieval,
 AI-powered question answering, performance optimization,
-API security and containerized application development.
+database engineering, automated testing, API security
+and cloud application deployment.
