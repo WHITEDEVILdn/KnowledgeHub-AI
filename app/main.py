@@ -69,9 +69,9 @@ def documents(user: User = Depends(current_user), db: Session = Depends(get_db))
 @app.post("/api/documents")
 def upload(file: UploadFile, user: User = Depends(current_user), db: Session = Depends(get_db)):
     limit(f"upload:{user.id}")
-    data = file.file.read(10 * 1024 * 1024 + 1)
-    if len(data) > 10 * 1024 * 1024:
-        raise HTTPException(413, "The limit is 10 MB")
+    data = file.file.read(4 * 1024 * 1024 + 1)
+    if len(data) > 4 * 1024 * 1024:
+        raise HTTPException(413, "The limit is 4 MB")
     if not data.startswith(b"%PDF"):
         raise HTTPException(400, "Only PDF files are supported")
     digest = hashlib.sha256(data).hexdigest()

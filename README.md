@@ -663,7 +663,7 @@ across container replacements.
 - Document ownership is validated before deletion.
 - Duplicate uploads are detected using SHA-256.
 - PDF uploads are validated.
-- Uploaded documents are limited to 10 MB and 300 pages.
+- Uploaded documents are limited to 4 MB and 300 pages.
 - Request rate limiting is implemented.
 - Retrieved document content is treated as untrusted data.
 - Private files are excluded from Git and Docker contexts.
