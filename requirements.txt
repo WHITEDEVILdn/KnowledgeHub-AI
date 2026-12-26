@@ -11,11 +11,11 @@ PyJWT==2.15.1
 # PDF processing
 PyMuPDF==1.28.2
 
-# Embeddings and vector search
-sentence-transformers==5.7.0
+# Memory-efficient embeddings and vector search
+fastembed==0.10.0
+onnxruntime==1.32.0
 faiss-cpu==1.16.1
 numpy==2.4.6
-torch==2.16.0
 
 # Gemini AI integration
 google-genai==2.34.0

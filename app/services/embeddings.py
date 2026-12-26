@@ -1,20 +1,47 @@
-"""Embeddings."""
+
+"""Memory-efficient semantic embeddings using ONNX Runtime."""
+
 from functools import lru_cache
+
 import numpy as np
+
+MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
+BATCH_SIZE = 8
+
 
 @lru_cache(maxsize=1)
 def model():
-    from sentence_transformers import SentenceTransformer
-    return SentenceTransformer("all-MiniLM-L6-v2", device="cpu")
+    """Load and cache the CPU-based ONNX embedding model."""
+    from fastembed import TextEmbedding
+
+    return TextEmbedding(
+        model_name=MODEL_NAME,
+        threads=2,
+    )
+
 
 def normalize(v: np.ndarray) -> np.ndarray:
+    """Normalize vectors for cosine similarity search."""
     v = np.asarray(v, dtype="float32")
-    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
+    return v / np.maximum(
+        np.linalg.norm(v, axis=-1, keepdims=True),
+        1e-12,
+    )
+
 
 def embed(texts: list[str]) -> np.ndarray:
-    return normalize(model().encode(texts, batch_size=32))
+    """Generate normalized 384-dimensional embeddings."""
+    if not texts:
+        return np.empty((0, 384), dtype=np.float32)
+
+    vectors = np.asarray(
+        list(model().embed(texts, batch_size=BATCH_SIZE)),
+        dtype=np.float32,
+    )
+
+    return normalize(vectors)
+
 
 def cosine_similarity(a, b) -> float:
-    """For learning: dot product of unit vectors."""
+    """Calculate cosine similarity between two vectors."""
     return float(np.dot(normalize(a), normalize(b)))
-
