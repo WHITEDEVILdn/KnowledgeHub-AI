@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered document assistant using RAG">
+    <title>KnowledgeHub AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo">✦</span>
+            <div>
+                <h1>KnowledgeHub <span>AI</span></h1>
+                <small>Your knowledge, intelligently connected.</small>
+            </div>
+        </div>
+        <div class="actions">
+            <button id="theme" title="Switch theme" aria-label="Switch theme">☀</button>
+            <button id="logout" hidden>Log out</button>
+        </div>
+    </header>
+
+    <!-- Login and Registration -->
+    <section id="auth" class="auth-layout">
+        <div class="intro">
+            <small>AI-POWERED KNOWLEDGE WORKSPACE</small>
+            <h2>Turn documents into <span>intelligent conversations.</span></h2>
+            <p>Explore your documents using AI-powered answers,
+                semantic search and evidence-backed citations.</p>
+            <div class="tags">
+                <span>RAG</span>
+                <span>Vector Search</span>
+                <span>Generative AI</span>
+            </div>
+        </div>
+
+        <div class="card auth-card">
+            <span class="logo">✦</span>
+            <h2>Welcome back</h2>
+            <p>Access your intelligent workspace.</p>
+
+            <label for="email">Email address</label>
+            <input id="email" type="email" placeholder="you@example.com"
+                autocomplete="email">
+
+            <label for="pw">Password</label>
+            <input id="pw" type="password" placeholder="Enter password"
+                autocomplete="current-password">
+
+            <label class="checkbox">
+                <input id="show" type="checkbox"> Show password
+            </label>
+
+            <button id="login" class="primary">Sign in →</button>
+            <button id="register">Create account</button>
+        </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <main id="app" class="workspace" hidden>
+
+        <!-- Document Library -->
+        <aside class="sidebar">
+            <button id="new-chat" class="primary">＋ New conversation</button>
+
+            <h3>Document Library</h3>
+            <small id="stats">0 documents, 0 pages, 0 chunks</small>
+
+            <label id="dropzone" class="upload-zone">
+                <span>⇧</span>
+                <strong>Upload PDF</strong>
+                <small>Drag &amp; drop or browse</small>
+                <input id="file" type="file" accept=".pdf,application/pdf"
+                    aria-label="Upload PDF" multiple>
+            </label>
+
+            <div id="upload-progress" hidden>
+                <progress></progress>
+                <small id="upload-status">Processing document...</small>
+            </div>
+
+            <div id="docs" class="document-list"></div>
+
+            <footer>✦ Powered by RAG · KnowledgeHub AI</footer>
+        </aside>
+
+        <!-- AI Assistant -->
+        <section class="assistant">
+            <div class="heading">
+                <h2>AI Assistant</h2>
+                <p>Explore, understand and connect your knowledge.</p>
+            </div>
+
+            <!-- Document Statistics -->
+            <div class="stats-grid">
+                <article class="card">
+                    <small>▤ Documents</small>
+                    <strong id="stat-documents">0</strong>
+                </article>
+                <article class="card">
+                    <small>▧ Pages</small>
+                    <strong id="stat-pages">0</strong>
+                </article>
+                <article class="card">
+                    <small>◈ Chunks</small>
+                    <strong id="stat-chunks">0</strong>
+                </article>
+            </div>
+
+            <!-- Conversation -->
+            <div id="chat-container" class="chat-container">
+                <div id="out" aria-live="polite">
+                    <div id="welcome-screen" class="welcome">
+                        <span class="orb">✦</span>
+                        <h2>What would you like to discover?</h2>
+                        <p>Your documents. Your questions. Intelligent answers.</p>
+
+                        <div class="suggestions">
+                            <button data-question="Summarize this document.">
+                                ▤ Summarize document
+                            </button>
+                            <button data-question="What are the key findings?">
+                                ◈ Extract key findings
+                            </button>
+                            <button data-question="Explain the main concepts in simple language.">
+                                ✦ Explain concepts
+                            </button>
+                            <button data-question="What are the limitations?">
+                                ⌕ Analyze limitations
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="loading-indicator" class="loading" hidden>
+                    <span class="spinner"></span>
+                    <span>Analyzing your documents...</span>
+                </div>
+            </div>
+
+            <!-- Question Composer -->
+            <div class="card composer">
+                <select id="scope" aria-label="Select document">
+                    <option value="">All documents</option>
+                </select>
+
+                <textarea id="q" rows="2" aria-label="Question"
+                    placeholder="Ask anything about your documents..."></textarea>
+
+                <div class="actions">
+                    <button id="find">⌕ Search passages</button>
+                    <button id="ask" class="primary">Ask AI ↑</button>
+                </div>
+            </div>
+
+            <small class="disclaimer">
+                AI can make mistakes. Verify important answers using citations.
+            </small>
+        </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/static/js/app.js" defer></script>
+</body>
+</html>

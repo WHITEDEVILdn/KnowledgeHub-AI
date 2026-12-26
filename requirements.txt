@@ -1,0 +1,28 @@
+
+# Backend and API
+fastapi==0.168.5
+uvicorn==0.58.0
+python-multipart==0.0.37
+
+# Database and authentication
+SQLAlchemy==2.1.10
+PyJWT==2.15.1
+
+# PDF processing
+PyMuPDF==1.28.2
+
+# Embeddings and vector search
+sentence-transformers==5.7.0
+faiss-cpu==1.16.1
+numpy==2.4.6
+torch==2.16.0
+
+# Gemini AI integration
+google-genai==2.34.0
+
+# Environment configuration
+python-dotenv==1.2.5
+
+# Automated testing
+pytest==9.2.0
+httpx==0.29.0
