@@ -39,8 +39,10 @@ generate AI-powered answers with verifiable citations.
 Initial requests may take longer due to serverless cold
 starts and embedding model initialization.
 
-Production deployment and runtime validation are tracked
-in the Deployment Status section.
+The production RAG workflow has been successfully
+validated on Vercel, including PDF upload, ONNX
+embedding generation, semantic retrieval, Gemini
+answer generation and page-level source citations.
 
 ---
 
@@ -916,6 +918,9 @@ The application includes:
 | GEMINI_API_KEY | Google Gemini authentication |
 | GEMINI_MODEL | Gemini model selection |
 | DATABASE_URL | PostgreSQL connection string |
+| HF_HUB_DISABLE_XET | Disable Xet model downloads (1) |
+| HF_HOME | Hugging Face cache (/tmp/huggingface) |
+| FASTEMBED_CACHE_PATH | Embedding cache (/tmp/knowledgehub-fastembed) |
 
 Configure these variables securely through the
 Vercel project dashboard.
@@ -1179,7 +1184,12 @@ application data.
 | GitHub repository | Published |
 | Vercel project | Configured |
 | Production domain | Assigned |
-| Full production smoke testing | Pending final verification |
+| Full production RAG workflow | Verified |
+| Production PDF upload | Verified |
+| Production ONNX embedding generation | Verified |
+| Production semantic retrieval | Verified |
+| Production Gemini answer generation | Verified |
+| Production source citations | Verified |
 
 ---
 
